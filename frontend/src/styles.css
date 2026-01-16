@@ -1,0 +1,303 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* =====================
+   Global
+===================== */
+body {
+  margin: 0;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #f4f6f8, #e9ecf1);
+  color: #333;
+}
+
+/* =====================
+   Layout
+===================== */
+.container {
+  display: flex;
+  gap: 24px;
+  padding: 60px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  align-items: stretch;
+}
+
+/* =====================
+   Card
+===================== */
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* inner wrapper you already use */
+.card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =====================
+   Headings
+===================== */
+h2,
+h3 {
+  margin: 0 0 12px;
+  text-align: center;
+}
+
+/* =====================
+   Textarea
+===================== */
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #4f46e5;
+}
+
+/* =====================
+   Buttons (global)
+===================== */
+button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: #4338ca;
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* =====================
+   Result
+===================== */
+.result {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
+}
+
+/* =====================
+   Labels
+===================== */
+.spam {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.ham {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+/* =====================
+   Feedback
+===================== */
+.feedback-box {
+  margin-top: 16px;
+}
+
+/* Your JSX stacks buttons vertically — keep them clean */
+.feedback-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.feedback-btn.correct {
+  background: #e6f4ea;
+  color: #1e7f34;
+}
+
+.feedback-btn.wrong {
+  background: #fdecea;
+  color: #b42318;
+}
+
+/* =====================
+   Errors
+===================== */
+.error {
+  color: #dc2626;
+  margin-top: 12px;
+}
+
+/* =====================
+   Analytics
+===================== */
+.analytics-metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  max-width: 280px;
+  margin: 10px auto;
+
+  font-size: 14px;
+}
+
+.analytics-metric span {
+  color: #6b7280;          /* soft gray label */
+  font-weight: 500;
+}
+
+.analytics-metric strong {
+  color: #111827;          /* near-black number */
+  font-weight: 700;
+  min-width: 72px;
+  text-align: right;
+  font-variant-numeric: tabular-nums; /* 🔥 makes numbers line up nicely */
+}
+
+
+
+/* =====================
+   Explanation bars
+===================== */
+.explanation-card {
+  margin-top: 12px;
+}
+
+.explanation-item {
+  margin-bottom: 10px;
+}
+
+.explanation-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.bar-bg {
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.bar {
+  height: 100%;
+  border-radius: 6px;
+}
+
+.bar.spam {
+  background: linear-gradient(90deg, #f87171, #dc2626);
+}
+
+.bar.ham {
+  background: linear-gradient(90deg, #86efac, #16a34a);
+}
+
+/* =====================
+   History link
+===================== */
+.history-link {
+  margin-top: 16px;
+  padding: 10px;
+  text-align: center;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #4f46e5;
+  font-weight: 600;
+  text-decoration: none;
+  display: block;
+}
+
+.history-link:hover {
+  background: #e0e7ff;
+}
+
+/* =====================
+   Tables
+===================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+table thead {
+  background: #f9fafb;
+}
+
+table th,
+table td {
+  padding: 8px;
+  text-align: left;
+}
+
+table th {
+  font-size: 13px;
+  color: #555;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+table td {
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+table tr {
+  cursor: pointer;
+}
+
+table tr:hover {
+  background: #f5f5f5;
+}
+
+/* =====================
+   Responsive
+===================== */
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.card > .card-content > h2,
+.card > .card-content > h3 {
+  margin-top: 0;
+}
+
+.card > .card-content > p:first-of-type {
+  margin-top: 4px;
+  margin-bottom: 16px;
+}
